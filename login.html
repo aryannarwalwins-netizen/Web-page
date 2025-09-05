@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome for eye icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+  /* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #007BFF, #00C6FF);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Signin Box */
+.signin-box {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  width: 330px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.signin-box h2 {
+  margin-bottom: 20px;
+  color: #222;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Input Fields */
+.input-group {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  padding-right: 40px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #007BFF;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+}
+
+/* Password Toggle Eye */
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  font-size: 16px;
+}
+
+.toggle-password:hover {
+  color: #007BFF;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #007BFF;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+/* Message */
+.message {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Signup link */
+.signin-box p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+.signin-box a {
+  color: #007BFF;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.signin-box a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="signin-box">
+    <h2>Sign In</h2>
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Enter Email" required>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Enter Password" maxlength="8" minlength="8" required>
+      <span class="toggle-password" onclick="togglePassword()">
+        <i id="eyeIcon" class="fa-solid fa-eye-slash"></i>
+      </span>
+    </div>
+
+    <button onclick="signIn()">Login</button>
+    <p class="message" id="message"></p>
+
+    <p>Don’t have an account? <a href="signup.html">Signup</a></p>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById("password");
+      const eyeIcon = document.getElementById("eyeIcon");
+
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.classList.remove("fa-eye-slash");
+        eyeIcon.classList.add("fa-eye");
+      } else {
+        passwordInput.type = "password";
+        eyeIcon.classList.remove("fa-eye");
+        eyeIcon.classList.add("fa-eye-slash");
+      }
+    }
+
+   async function signIn() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const message = document.getElementById("message");
+
+  try {
+    const res = await fetch(`http://localhost:3000/users?email=${email}&password=${password}`);
+    const users = await res.json();
+
+    if (users.length > 0) {
+      message.style.color = "green";
+      message.textContent = "Login Successful!";
+      localStorage.setItem("currentUser", JSON.stringify(users[0])); // Save logged-in user
+      setTimeout(() => {
+        window.location.href = "welcome.html";
+      }, 1000);
+    } else {
+      message.style.color = "red";
+      message.textContent = "Invalid Email or Password";
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    message.textContent = "⚠ JSON Server not running!";
+  }
+}
+
+  </script>
+</body>
+</html>

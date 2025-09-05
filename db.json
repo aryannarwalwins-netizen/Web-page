@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Aryan",
+      "email": "aryan@example.com"
+    },
+    {
+      "id": "2",
+      "name": "Rahul",
+      "email": "rahul@example.com"
+    },
+    {
+      "id": "ea7b",
+      "fullname": "Mayank Sharma",
+      "email": "mayank@gmail.com",
+      "password": "Maya@123",
+      "phone": "8901165787",
+      "gender": "Male"
+    },
+    {
+      "id": "cdd6",
+      "fullname": "Arrwaaiesz Esedses",
+      "email": "raghavmehta@gmail.com",
+      "password": "Raghav1@",
+      "phone": "8307055241",
+      "gender": "male"
+    },
+    {
+      "id": "9dda",
+      "fullname": "Salman Khan",
+      "email": "a@gmail.com",
+      "password": "Salman@1",
+      "phone": "7465985648",
+      "gender": "male"
+    }
+  ]
+}
