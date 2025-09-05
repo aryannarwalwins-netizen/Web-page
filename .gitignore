@@ -1,0 +1,13 @@
+# Ignore big files
+*.exe
+*.zip
+*.mp4
+*.mp3
+
+# Node / Python junk
+node_modules/
+__pycache__/
+
+# System files
+.DS_Store
+Thumbs.db
